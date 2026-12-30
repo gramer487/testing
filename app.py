@@ -11,8 +11,11 @@ def main(argv):
         print("usage: app.py --config <path>")
         return 2
     text = open(argv[2], encoding="utf-8").read().strip()
-    first = text.splitlines()[0]  # IndexError when the file is empty
-    print("first line:", first)
+    lines = text.splitlines()
+    if not lines:
+        print("config is empty")
+        return 0
+    print("first line:", lines[0])
     return 0
 
 
